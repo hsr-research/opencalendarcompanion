@@ -26,6 +26,14 @@ jobs:
       with:
         dotnet-version: '10.0.x'
 
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+
+    - name: Test calendar week numbers
+      run: node --test tests/calendar-week-numbers.test.cjs
+
     - name: Cache NuGet packages
       uses: actions/cache@v6
       with:

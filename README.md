@@ -31,7 +31,7 @@ Each app checks GitHub for a new version a few seconds after it starts, and asks
 - **Pin it to the taskbar.** Clicking its taskbar button opens the calendar right above that button; click again (or click away) to tuck it away. The tray icon and **Ctrl+Alt+C** work too.
 - **Day view**: a color-coded timeline that uses your Outlook category colors. It shows a now line, overlapping meetings side by side, and tentative meetings hatched.
 - **Agenda view**: an upcoming list grouped by day.
-- **Week strip** with dots on busy days, a month picker, and Today, plus keyboard navigation (arrow keys, `t` for today, `Esc`).
+- **Monday-first week strip** with dots on busy days, ISO week numbers in the week strip and month picker, and Today, plus keyboard navigation (arrow keys, `t` for today, `Esc`).
 - **Join** buttons for Teams, Zoom, Webex, Google Meet, and other online-meeting links.
 - **Search** across subject, location, organizer, and body preview.
 - **Right-click an event** to join it, copy the meeting link, open it in Outlook on the web, or email the organizer.
@@ -105,6 +105,12 @@ The UI is plain HTML, CSS, and JavaScript with no build step. Open it in any bro
 ```
 src/OpenCalendarCompanion/wwwroot/index.html?demo&hour=8
 src/OpenPeopleCompanion/wwwroot/index.html?demo
+```
+
+Run the calendar week-number tests with Node.js 24 (no npm dependencies):
+
+```powershell
+node --test tests/calendar-week-numbers.test.cjs
 ```
 
 Environment variables for debugging:

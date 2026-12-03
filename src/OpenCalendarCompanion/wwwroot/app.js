@@ -38,7 +38,16 @@ const DAY = 86400000;
 const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-const weekStart = (d) => addDays(startOfDay(d), -d.getDay());
+// Returns the Monday that starts the date's ISO week.
+const weekStart = (d) => addDays(startOfDay(d), -((d.getDay() + 6) % 7));
+// Returns the ISO week and year using UTC to avoid daylight-saving shifts.
+function isoWeek(d) {
+  const thursday = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  thursday.setUTCDate(thursday.getUTCDate() + 3 - ((thursday.getUTCDay() + 6) % 7));
+  const year = thursday.getUTCFullYear();
+  const number = Math.ceil(((thursday - Date.UTC(year, 0, 1)) / DAY + 1) / 7);
+  return { year, number };
+}
 const pad = (n) => String(n).padStart(2, "0");
 const localIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
 const fmt = (opts) => new Intl.DateTimeFormat(undefined, opts);
@@ -201,8 +210,12 @@ function renderHeader() {
   $("viewText").textContent = state.view === "agenda" ? "Agenda" : "Day";
 }
 
+// Renders Monday-to-Sunday dates and their ISO week number.
 function renderWeek() {
   const start = weekStart(state.selected), today = startOfDay(new Date());
+  const week = isoWeek(state.selected);
+  $("weekNumber").textContent = `Week ${week.number}`;
+  $("weekNumber").title = `ISO week ${week.number}, ${week.year}`;
   const days = [];
   for (let i = 0; i < 7; i++) {
     const d = addDays(start, i);
@@ -433,14 +446,21 @@ function renderUpNext() {
 
 // ---------- month picker ----------
 let pickerMonth = null;
+// Renders the month picker with an ISO week number beside each row.
 function renderPicker() {
   const el = $("monthPicker");
   const first = new Date(pickerMonth.getFullYear(), pickerMonth.getMonth(), 1);
   const start = weekStart(first), today = startOfDay(new Date());
   const grid = h("div", { class: "mp-grid" });
+  grid.append(h("div", { class: "dow week-column", title: "ISO week number", "aria-label": "ISO week number" }, "Wk"));
   for (let i = 0; i < 7; i++) grid.append(h("div", { class: "dow" }, fmtDow.format(addDays(start, i))));
   for (let i = 0; i < 42; i++) {
     const d = addDays(start, i);
+    if (i % 7 === 0) {
+      const week = isoWeek(d);
+      grid.append(h("div", { class: "mp-week-number week-column", title: `ISO week ${week.number}, ${week.year}`,
+        "aria-label": `Week ${week.number}, ${week.year}` }, String(week.number)));
+    }
     const cls = [d.getMonth() !== first.getMonth() && "other", sameDay(d, today) && "today", sameDay(d, state.selected) && "sel"].filter(Boolean).join(" ");
     grid.append(h("button", { class: cls, onclick: () => select(d), "aria-label": fmtAgendaDay.format(d) }, String(d.getDate())));
   }

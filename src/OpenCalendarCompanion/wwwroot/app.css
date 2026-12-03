@@ -65,14 +65,17 @@ svg { fill: currentColor; }
 .mp-head { display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
 .mp-head button { width: 28px; height: 28px; border-radius: 6px; }
 .mp-head button:hover { background: var(--surface-hover); }
-.mp-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 2px; }
+.mp-grid { display: grid; grid-template-columns: 28px repeat(7, minmax(0, 1fr)); text-align: center; gap: 2px; }
 .mp-grid .dow { font-size: 12px; color: var(--text-3); padding: 2px 0; }
+.mp-grid .week-column { border-right: 1px solid var(--border); }
+.mp-week-number { display: grid; place-items: center; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
 .mp-grid button { height: 30px; width: 30px; justify-self: center; border-radius: 50%; }
 .mp-grid button:hover { background: var(--surface-hover); }
 .mp-grid .other { color: var(--text-3); }
 .mp-grid .today { background: var(--brand); color: #fff; }
 .mp-grid .sel { box-shadow: inset 0 0 0 1px var(--brand); }
 
+.week-number { padding: 2px 20px 4px; color: var(--text-3); font-size: 12px; font-weight: 600; }
 .week { display: flex; align-items: center; padding: 0 0 8px; border-bottom: 1px solid var(--line); }
 .nav { width: 16px; height: 40px; display: grid; place-items: center; color: var(--text-2); }
 .nav svg { width: 8px; height: 16px; }
